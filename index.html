@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solidwall Construction LTD</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap');
+    :root {
+      --primary-dark: #1a1a2e;
+      --accent: #e8860a;
+      --background: #f9f9f9;
+      --white: #ffffff;
+      --body-text: #333333;
+      --light-text: #666666;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--body-text);
+      background: var(--background);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    button, input, select, textarea { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container { width: min(100%, 1200px); margin: 0 auto; padding: 0 20px; }
+
+    /* ── NAVBAR ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100; width: 100%;
+      background: transparent;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .site-header.scrolled { background: var(--primary-dark); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 14px; }
+    .logo { display: flex; align-items: baseline; gap: 4px; font-size: 1.1rem; font-weight: 700; color: var(--white); letter-spacing: 0.02em; cursor: pointer; }
+    .logo span:first-child { color: var(--accent); }
+
+    .nav-menu {
+      display: flex; align-items: center; gap: 22px;
+    }
+    .nav-menu a {
+      color: var(--white); font-size: 0.92rem; position: relative; padding: 6px 0; white-space: nowrap;
+    }
+    .nav-menu a.active, .nav-menu a:hover { color: var(--accent); }
+    .nav-menu a.active::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: var(--accent);
+    }
+    .nav-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent); color: var(--white); border-radius: 6px;
+      padding: 10px 16px; min-height: 44px; white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    .hamburger {
+      display: none; width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4); color: var(--white);
+      background: rgba(255,255,255,0.06); align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.2rem; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .hamburger:hover { background: rgba(255,255,255,0.14); }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center;
+      color: var(--white); background-size: cover; background-position: center;
+    }
+    .hero::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.65); }
+    .hero .hero-content { position: relative; z-index: 1; width: 100%; padding: 130px 0 90px; }
+    .hero small { display: inline-block; margin-bottom: 16px; color: #f2f2f2; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; }
+    .hero h1 { margin: 0; font-family: 'Poppins', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.08; max-width: 760px; }
+    .hero p { margin: 22px 0 30px; max-width: 680px; color: #e8e8e8; font-size: 1rem; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .scroll-down {
+      position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%);
+      color: var(--white); display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 0.85rem; cursor: pointer; z-index: 1;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; border-radius: 6px; border: none; cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s; font-weight: 500;
+    }
+    .btn-primary { background: var(--accent); color: var(--white); padding: 12px 22px; }
+    .btn-secondary { background: rgba(255,255,255,0.12); color: var(--white); padding: 12px 22px; border: 1px solid rgba(255,255,255,0.22); }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-dark { background: var(--primary-dark); color: var(--white); padding: 12px 22px; }
+
+    /* ── STATS ── */
+    .stats-strip { background: var(--primary-dark); color: var(--white); padding: 44px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .stat-card { background: rgba(255,255,255,0.07); border-radius: var(--radius); padding: 24px; text-align: center; }
+    .stat-card h3 { margin: 0 0 8px; font-family: 'Poppins', sans-serif; font-size: 2.2rem; }
+    .stat-card p { margin: 0; color: #d7d7d7; font-size: 0.92rem; }
+
+    /* ── SECTIONS ── */
+    .section { padding: 80px 0; }
+    .section-bg { background: #fafafa; }
+    .section-title { margin-bottom: 40px; text-align: center; }
+    .section-title h2 { font-family: 'Poppins', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0; color: var(--primary-dark); }
+    .section-title p { margin: 14px auto 0; max-width: 700px; color: var(--light-text); }
+
+    /* ── GRIDS ── */
+    .grid { display: grid; gap: 24px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    /* ── ABOUT SNAPSHOT ── */
+    .about-snapshot { grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .about-card { background: var(--white); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); }
+    .about-card h2 { margin-top: 0; font-family: 'Poppins', sans-serif; font-size: 1.9rem; color: var(--primary-dark); }
+    .about-card p { margin: 16px 0; color: var(--light-text); }
+    .about-list { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 10px; }
+    .about-list li { padding-left: 26px; position: relative; color: var(--light-text); }
+    .about-list li::before { content: '\f058'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; color: var(--accent); }
+    .hero-image { border-radius: var(--radius); overflow: hidden; min-height: 380px; background-size: cover; background-position: center; }
+
+    /* ── SERVICE CARDS ── */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .service-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; border: 1px solid rgba(0,0,0,0.05); }
+    .service-card .icon { width: 52px; height: 52px; display: grid; place-items: center; background: rgba(232,134,10,0.1); color: var(--accent); border-radius: 14px; font-size: 1.25rem; }
+    .service-card h3 { margin: 18px 0 10px; font-size: 1.15rem; color: var(--primary-dark); }
+    .service-card p { margin: 0 0 16px; color: var(--light-text); font-size: 0.94rem; }
+    .service-card a { color: var(--accent); font-weight: 600; font-size: 0.94rem; }
+    .service-card ul { padding-left: 18px; color: var(--light-text); margin: 10px 0 18px; }
+    .service-card ul li { margin-bottom: 8px; }
+
+    /* ── FEATURED PROJECTS ── */
+    .featured-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .project-card { position: relative; border-radius: var(--radius); overflow: hidden; min-height: 300px; cursor: pointer; }
+    .project-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .project-card .project-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.68));
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 24px; color: var(--white);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-overlay h4 { margin: 0 0 6px; font-size: 1.15rem; }
+    .project-overlay p { margin: 0 0 12px; color: rgba(255,255,255,0.88); font-size: 0.92rem; }
+    .view-details-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white); padding: 10px 16px; border-radius: 999px;
+      font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .view-details-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .testimonial-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; display: flex; flex-direction: column; gap: 14px; border: 1px solid rgba(0,0,0,0.05); }
+    .stars { color: #f5c946; display: flex; gap: 3px; font-size: 0.92rem; }
+    .testimonial-card p { margin: 0; color: var(--light-text); flex: 1; line-height: 1.75; }
+    .testimonial-card h4 { margin: 0; font-size: 1rem; color: var(--primary-dark); }
+    .testimonial-card span { color: var(--light-text); font-size: 0.88rem; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner { background: var(--accent); color: var(--white); border-radius: var(--radius); padding: 44px 36px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+    .cta-banner h3 { margin: 0; font-family: 'Poppins', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .cta-banner p { margin: 12px 0 0; color: rgba(255,255,255,0.9); }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ── PAGE HERO BANNER ── */
+    .hero-banner { min-height: 300px; display: flex; align-items: center; position: relative; color: var(--white); background-size: cover; background-position: center; }
+    .hero-banner::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.6); }
+    .hero-banner .container { position: relative; z-index: 1; padding-top: 80px; padding-bottom: 60px; }
+    .hero-banner h2 { margin: 0; font-family: 'Poppins', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .hero-banner p { margin: 14px 0 0; max-width: 740px; color: #f1f1f1; line-height: 1.8; }
+    .breadcrumbs { display: inline-flex; gap: 8px; color: rgba(255,255,255,0.78); font-size: 0.92rem; margin-bottom: 12px; align-items: center; }
+
+    /* ── MISSION/VISION ── */
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .mission-card { background: var(--white); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .mission-card h3 { margin-top: 0; font-size: 1.35rem; color: var(--primary-dark); }
+    .mission-card p { color: var(--light-text); margin: 14px 0 0; }
+
+    /* ── VALUES ── */
+    .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .value-card { background: var(--white); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.05); }
+    .value-card .val-icon { width: 48px; height: 48px; display: grid; place-items: center; background: rgba(232,134,10,0.1); color: var(--accent); border-radius: 12px; font-size: 1.2rem; margin-bottom: 16px; }
+    .value-card h3 { margin: 0 0 10px; font-size: 1.1rem; color: var(--primary-dark); }
+    .value-card p { margin: 0; color: var(--light-text); font-size: 0.93rem; }
+
+    /* ── TEAM ── */
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .team-card { background: var(--white); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.05); }
+    .team-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 1.3rem; margin-bottom: 16px; }
+    .team-card h4 { margin: 0 0 6px; font-size: 1.05rem; color: var(--primary-dark); }
+    .team-role { color: var(--accent); font-size: 0.88rem; font-weight: 600; display: block; margin-bottom: 10px; }
+    .team-card p { margin: 0; color: var(--light-text); font-size: 0.92rem; }
+
+    /* ── CERTIFICATIONS ── */
+    .certifications { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; background: var(--primary-dark); color: var(--white); border-radius: var(--radius); padding: 32px; }
+    .cert-card { text-align: center; padding: 22px 18px; background: rgba(255,255,255,0.07); border-radius: var(--radius); }
+    .cert-card h4 { margin: 0 0 10px; font-size: 1.4rem; color: var(--accent); }
+    .cert-card span { color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+
+    /* ── WHY CHOOSE US ── */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .feature-block { background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.05); }
+    .feature-block .feat-icon { width: 48px; height: 48px; display: grid; place-items: center; background: rgba(232,134,10,0.1); color: var(--accent); border-radius: 12px; font-size: 1.2rem; margin-bottom: 16px; }
+    .feature-block h3 { margin: 0 0 10px; font-size: 1.1rem; color: var(--primary-dark); }
+    .feature-block p { margin: 0; color: var(--light-text); font-size: 0.93rem; }
+
+    /* ── PROCESS ── */
+    .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .process-step { background: var(--white); border-radius: var(--radius); text-align: center; padding: 26px 18px; box-shadow: var(--shadow); }
+    .process-step .step-num { display: inline-flex; width: 50px; height: 50px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(232,134,10,0.12); color: var(--accent); font-weight: 700; font-size: 1.1rem; margin-bottom: 14px; }
+    .process-step h4 { margin: 0 0 10px; font-size: 1rem; color: var(--primary-dark); }
+    .process-step p { margin: 0; color: var(--light-text); font-size: 0.88rem; }
+
+    /* ── PROJECTS FILTER ── */
+    .project-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .filter-button { border: 1px solid rgba(26,26,46,0.2); background: var(--white); color: var(--primary-dark); border-radius: 999px; padding: 10px 20px; min-height: 44px; cursor: pointer; font-size: 0.92rem; transition: all 0.2s; }
+    .filter-button.active, .filter-button:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+    .project-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .project-summary { padding: 18px; }
+    .tag { display: inline-flex; border-radius: 999px; padding: 6px 14px; background: rgba(232,134,10,0.12); color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 10px; }
+    .project-summary h4 { margin: 0 0 6px; font-size: 1.1rem; color: var(--primary-dark); }
+    .project-summary p { margin: 0 0 12px; color: var(--light-text); font-size: 0.92rem; }
+    .project-loc { display: flex; align-items: center; gap: 6px; color: var(--light-text); font-size: 0.88rem; margin-bottom: 14px; }
+    .project-summary button { background: var(--primary-dark); color: var(--white); border: none; border-radius: 6px; padding: 10px 18px; min-height: 44px; cursor: pointer; font-size: 0.92rem; transition: background 0.2s; width: 100%; }
+    .project-summary button:hover { background: #111123; }
+
+    /* ── MODAL ── */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 300; }
+    .modal-overlay.open { display: flex; }
+    .modal-window { width: min(100%, 920px); background: var(--white); border-radius: 16px; overflow: hidden; max-height: 90vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; }
+    .modal-window img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-content { padding: 32px; overflow-y: auto; }
+    .modal-content .tag { margin-bottom: 14px; }
+    .modal-content h3 { margin: 0 0 10px; font-size: 1.4rem; color: var(--primary-dark); }
+    .modal-content .modal-loc { font-weight: 600; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+    .modal-content p { color: var(--light-text); margin: 0 0 14px; }
+    .modal-content ul { padding-left: 18px; color: var(--light-text); margin: 8px 0 18px; }
+    .modal-content ul li { margin-bottom: 8px; }
+    .modal-close { position: absolute; top: 14px; right: 14px; z-index: 10; width: 38px; height: 38px; border: none; background: rgba(0,0,0,0.12); color: var(--body-text); border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+
+    /* ── RATING SUMMARY ── */
+    .rating-summary-block { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 36px; display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+    .rating-big { text-align: center; }
+    .rating-big h2 { margin: 0; font-size: 4rem; color: var(--primary-dark); font-family: 'Poppins', sans-serif; }
+    .rating-big .stars { justify-content: center; font-size: 1.2rem; margin: 8px 0; }
+    .rating-big p { margin: 0; color: var(--light-text); font-size: 0.9rem; }
+    .rating-bars { display: grid; gap: 12px; }
+    .rating-line label { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--body-text); margin-bottom: 5px; }
+    .bar-track { height: 10px; border-radius: 999px; background: #e4e4e4; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+    /* ── VIDEO PLACEHOLDER ── */
+    .video-placeholder { background: var(--primary-dark); border-radius: var(--radius); padding: 60px 20px; text-align: center; color: var(--white); margin-top: 40px; }
+    .play-btn { width: 70px; height: 70px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem; color: var(--white); }
+    .video-placeholder h4 { margin: 0 0 8px; font-size: 1.1rem; }
+    .video-placeholder p { margin: 0; color: rgba(255,255,255,0.75); }
+
+    /* ── GOOGLE REVIEWS CTA ── */
+    .reviews-cta { background: var(--background); border-radius: var(--radius); border: 2px solid rgba(232,134,10,0.2); padding: 36px; text-align: center; margin-top: 40px; }
+    .reviews-cta h3 { margin: 0 0 10px; color: var(--primary-dark); }
+    .reviews-cta p { color: var(--light-text); margin: 0 0 22px; }
+
+    /* ── BLOG ── */
+    .blog-layout { display: grid; grid-template-columns: 1fr 320px; gap: 32px; }
+    .blog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .blog-post { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(0,0,0,0.05); }
+    .blog-post img { width: 100%; height: 200px; object-fit: cover; }
+    .blog-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .blog-body h3 { margin: 0; font-size: 1.1rem; color: var(--primary-dark); line-height: 1.4; }
+    .blog-body p { margin: 0; color: var(--light-text); font-size: 0.92rem; line-height: 1.7; }
+    .blog-meta { color: var(--light-text); font-size: 0.85rem; }
+    .blog-body .btn { margin-top: auto; align-self: flex-start; }
+
+    /* Article view */
+    #fullArticle { display: none; }
+    .article-header-img { width: 100%; max-height: 400px; object-fit: cover; border-radius: var(--radius); margin-bottom: 24px; }
+    .article-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--primary-dark); margin: 16px 0 8px; }
+    .article-meta { color: var(--light-text); font-size: 0.9rem; margin-bottom: 24px; }
+    .article-body p { color: var(--light-text); line-height: 1.85; margin-bottom: 18px; }
+    .article-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+    /* Sidebar */
+    .blog-sidebar { display: flex; flex-direction: column; gap: 22px; }
+    .sidebar-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+    .sidebar-card h4 { margin: 0 0 16px; font-size: 1rem; color: var(--primary-dark); }
+    .sidebar-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .sidebar-list li { color: var(--light-text); font-size: 0.9rem; line-height: 1.6; padding-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .sidebar-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .newsletter-form { display: grid; gap: 12px; }
+    .newsletter-form input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(26,26,46,0.15); outline: none; }
+    .newsletter-form button { width: 100%; background: var(--accent); color: var(--white); border: none; border-radius: 8px; padding: 12px; cursor: pointer; min-height: 44px; }
+
+    /* ── CONTACT ── */
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 36px; }
+    .info-card { background: var(--white); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.05); }
+    .info-card .info-icon { width: 46px; height: 46px; display: grid; place-items: center; background: rgba(232,134,10,0.1); color: var(--accent); border-radius: 12px; font-size: 1.1rem; margin-bottom: 14px; }
+    .info-card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--primary-dark); }
+    .info-card p { margin: 0; color: var(--light-text); line-height: 1.7; }
+    .contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; margin-bottom: 44px; }
+    .contact-form { background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); }
+    .contact-form h3 { margin-top: 0; font-family: 'Poppins', sans-serif; font-size: 1.4rem; color: var(--primary-dark); }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; margin-bottom: 7px; font-weight: 600; font-size: 0.92rem; color: var(--body-text); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid rgba(26,26,46,0.18); border-radius: 8px; background: #fafafa; color: var(--body-text); min-height: 44px; outline: none; transition: border-color 0.2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { min-height: 130px; resize: vertical; }
+    .error-text { color: #c12f2f; font-size: 0.84rem; margin-top: 4px; display: block; }
+    .success-message { background: #eef9f1; color: #1f4d2f; border: 1px solid #b8dfc2; padding: 24px; border-radius: 12px; text-align: center; font-size: 1rem; line-height: 1.7; }
+    .map-card { display: flex; flex-direction: column; gap: 18px; }
+    .map-card iframe { width: 100%; min-height: 280px; border: none; border-radius: var(--radius); }
+    .social-row { display: flex; gap: 12px; }
+    .social-row a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(26,26,46,0.08); color: var(--primary-dark); transition: background 0.2s, color 0.2s; }
+    .social-row a:hover { background: var(--accent); color: var(--white); }
+
+    /* ── FAQ ── */
+    .faq-wrap { display: grid; gap: 12px; margin-top: 40px; }
+    .faq-item { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid rgba(0,0,0,0.05); }
+    .faq-question { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 20px 24px; cursor: pointer; min-height: 64px; }
+    .faq-question h4 { margin: 0; font-size: 0.98rem; color: var(--primary-dark); flex: 1; }
+    .faq-icon { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: rgba(232,134,10,0.12); color: var(--accent); display: grid; place-items: center; font-size: 1rem; font-weight: 700; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; }
+    .faq-item.open .faq-answer { max-height: 500px; }
+    .faq-answer-inner { padding: 0 24px 20px; color: var(--light-text); line-height: 1.8; }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--primary-dark); color: var(--white); padding: 64px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+    .footer h4 { margin: 0 0 18px; font-size: 1rem; color: var(--white); }
+    .footer p { color: rgba(255,255,255,0.72); line-height: 1.8; margin: 0 0 18px; font-size: 0.92rem; }
+    .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .footer li, .footer a { color: rgba(255,255,255,0.72); font-size: 0.9rem; line-height: 1.7; }
+    .footer a:hover { color: var(--accent); }
+    .footer-social { display: flex; gap: 10px; margin-top: 16px; }
+    .footer-social a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8); transition: background 0.2s; }
+    .footer-social a:hover { background: var(--accent); color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; font-size: 0.88rem; color: rgba(255,255,255,0.6); }
+
+    /* ── WHATSAPP ── */
+    .whatsapp-floating { position: fixed; right: 28px; bottom: 28px; z-index: 200; }
+    .whatsapp-floating a { display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; background: #25D366; color: #fff; border-radius: 50%; box-shadow: 0 6px 24px rgba(37,211,102,0.35); animation: wpulse 2.5s infinite; font-size: 1.6rem; }
+    .whatsapp-floating .tooltip { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 8px 14px; border-radius: 8px; white-space: nowrap; opacity: 0; transition: opacity 0.2s; font-size: 0.82rem; pointer-events: none; }
+    .whatsapp-floating a:hover .tooltip { opacity: 1; }
+    @keyframes wpulse { 0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.35); } 50% { box-shadow: 0 6px 40px rgba(37,211,102,0.6); } }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 767px) {
+      .site-header { padding: 0; }
+      .nav-menu {
+        position: absolute; top: 60px; left: 0; right: 0;
+        background: var(--primary-dark); flex-direction: column;
+        align-items: flex-start; padding: 0 20px;
+        max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s ease;
+        gap: 0;
+      }
+      .nav-menu.open { max-height: 520px; padding: 14px 20px; }
+      .nav-menu a { width: 100%; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 1rem; }
+      .nav-menu a:last-child { border-bottom: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: inline-flex; }
+      .nav-wrap { height: 60px; }
+
+      .hero { min-height: 85vh; }
+      .hero .hero-content { padding: 90px 0 70px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-snapshot, .mission-grid, .contact-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .certifications { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .project-gallery { grid-template-columns: 1fr; }
+      .blog-layout { grid-template-columns: 1fr; }
+      .blog-sidebar { display: none; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .modal-window { grid-template-columns: 1fr; }
+      .modal-window img { height: 220px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .cta-banner { grid-template-columns: 1fr; text-align: center; }
+      .cta-buttons { justify-content: center; }
+      .rating-summary-block { grid-template-columns: 1fr; }
+      .hero-image { min-height: 240px; }
+      .section { padding: 52px 0; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .certifications { grid-template-columns: repeat(3, 1fr); }
+      .process-grid { grid-template-columns: repeat(3, 1fr); }
+      .blog-layout { grid-template-columns: 1fr; }
+      .blog-sidebar { display: none; }
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-gallery { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hamburger { display: none; }
+      .nav-menu { position: static; flex-direction: row; max-height: none; overflow: visible; padding: 0; background: transparent; gap: 18px; }
+      .nav-cta { display: inline-flex; }
+    }
+
+    @media (min-width: 1024px) {
+      .hamburger { display: none; }
+      .nav-menu { position: static; flex-direction: row; max-height: none; overflow: visible; padding: 0; background: transparent; }
+      .nav-cta { display: inline-flex; }
+      .blog-layout { grid-template-columns: 1fr 300px; }
+      .blog-sidebar { display: flex; }
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <div class="logo" onclick="showPage('home')">
+        <span>Solidwall</span><span> Construction LTD</span>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home"         class="nav-link active" data-page="home"         onclick="showPage('home')">Home</a>
+        <a href="#about"        class="nav-link"        data-page="about"        onclick="showPage('about')">About</a>
+        <a href="#services"     class="nav-link"        data-page="services"     onclick="showPage('services')">Services</a>
+        <a href="#projects"     class="nav-link"        data-page="projects"     onclick="showPage('projects')">Projects</a>
+        <a href="#testimonials" class="nav-link"        data-page="testimonials" onclick="showPage('testimonials')">Testimonials</a>
+        <a href="#blog"         class="nav-link"        data-page="blog"         onclick="showPage('blog')">Blog</a>
+        <a href="#contact"      class="nav-link"        data-page="contact"      onclick="showPage('contact')">Contact</a>
+        <a href="#contact" class="nav-cta" onclick="showPage('contact')">Get Free Quote</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars" id="hamburgerIcon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ════════════ PAGE: HOME ════════════ -->
+  <div class="page" id="home">
+    <section class="hero" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80');">
+      <div class="container hero-content">
+        <small>Nigeria's Trusted Construction Partner</small>
+        <h1>Building Excellence,<br>One Wall at a Time</h1>
+        <p>Solidwall Construction LTD delivers world-class architectural design and construction services across Benin City, Edo State and Nigeria.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showPage('projects')"><i class="fa-solid fa-folder-open"></i> Explore Our Projects</button>
+          <a class="btn btn-secondary" href="tel:08162930106"><i class="fa-solid fa-phone"></i> Call Now: 0816 293 0106</a>
+        </div>
+      </div>
+      <div class="scroll-down" onclick="showPage('about')">
+        <i class="fa-solid fa-chevron-down"></i>
+        <span>Scroll Down</span>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div class="stat-card reveal"><h3><span class="counter" data-target="200" data-suffix="+">0</span></h3><p>Projects Completed</p></div>
+        <div class="stat-card reveal"><h3><span class="counter" data-target="4.9" data-suffix="★" data-decimal="1">0</span></h3><p>Client Rating</p></div>
+        <div class="stat-card reveal"><h3><span class="counter" data-target="36" data-suffix="">0</span></h3><p>Verified Reviews</p></div>
+        <div class="stat-card reveal"><h3><span class="counter" data-target="10" data-suffix="+">0</span></h3><p>Years Experience</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid about-snapshot reveal">
+        <div class="about-card">
+          <h2>Who We Are</h2>
+          <p>Solidwall Construction LTD is a leading architectural designer and contractor serving Benin City and south-south Nigeria. We combine modern design, disciplined construction delivery and local material expertise to create durable residential and commercial buildings.</p>
+          <p>Our team brings deep understanding of Nigerian site conditions, building regulations and client goals so every project delivers quality, value and long-term performance.</p>
+          <ul class="about-list">
+            <li>Design-led construction planning from concept to handover</li>
+            <li>Trusted local contractors, certified engineers and architects</li>
+            <li>Transparent schedules and practical budget guidance</li>
+          </ul>
+          <button class="btn btn-primary" onclick="showPage('about')">Learn More About Us</button>
+        </div>
+        <div class="hero-image" style="background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1000&q=80');"></div>
+      </div>
+    </section>
+
+    <section class="section section-bg">
+      <div class="container">
+        <div class="section-title reveal"><h2>Our Core Services</h2><p>Full building services for homes, offices, institutions and renovation projects across Edo State.</p></div>
+        <div class="services-grid reveal">
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-drafting-compass"></i></div><h3>Architectural Design</h3><p>Practical, elegant design drawings that balance aesthetics with climate-responsive construction and local approval requirements.</p><a href="#services" onclick="showPage('services')">Learn More →</a></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-house"></i></div><h3>Residential Construction</h3><p>From duplexes to townhouses, we deliver structural excellence and careful finishes for modern Nigerian homes.</p><a href="#services" onclick="showPage('services')">Learn More →</a></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-building"></i></div><h3>Commercial Buildings</h3><p>Offices, retail spaces and banks that meet functional performance, urban context and safety expectations.</p><a href="#services" onclick="showPage('services')">Learn More →</a></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-helmet-safety"></i></div><h3>Renovation & Remodelling</h3><p>Solidwall revitalises kitchens, bathrooms and entire buildings with smart material upgrades and modern finishes.</p><a href="#services" onclick="showPage('services')">Learn More →</a></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-shield-halved"></i></div><h3>Structural Engineering</h3><p>Durable foundations, reinforced concrete slabs and structural assessments for every site condition in Edo State.</p><a href="#services" onclick="showPage('services')">Learn More →</a></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-clipboard-list"></i></div><h3>Project Management</h3><p>We coordinate subcontractors, materials and quality control to keep schedules aligned with your construction budget.</p><a href="#services" onclick="showPage('services')">Learn More →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title reveal"><h2>Featured Projects</h2><p>Quality workmanship on signature projects across Benin City, Asaba, Warri and Uromi.</p></div>
+        <div class="featured-grid">
+          <div class="project-card reveal" onclick="showPage('projects')">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="4-Bedroom Duplex GRA Benin">
+            <div class="project-overlay"><h4>GRA Benin Duplex</h4><p>4-Bedroom Duplex, GRA Benin</p><span class="view-details-btn">View Project</span></div>
+          </div>
+          <div class="project-card reveal" onclick="showPage('projects')">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=900&q=80" alt="Zenith Plaza">
+            <div class="project-overlay"><h4>Zenith Plaza Complex</h4><p>Ring Road commercial development</p><span class="view-details-btn">View Project</span></div>
+          </div>
+          <div class="project-card reveal" onclick="showPage('projects')">
+            <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80" alt="Modern Bungalow">
+            <div class="project-overlay"><h4>Modern Ugbowo Bungalow</h4><p>Stylish low-rise residential home</p><span class="view-details-btn">View Project</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bg">
+      <div class="container">
+        <div class="section-title reveal"><h2>Client Feedback</h2><p>Trusted outcomes backed by excellent communication and project performance.</p></div>
+        <div class="testimonial-grid reveal">
+          <div class="testimonial-card">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p>Solidwall delivered our duplex with careful attention to structural detail and interior finishes. The team kept us updated at every stage.</p>
+            <h4>Engr. Chukwuemeka Obi</h4><span>GRA Benin &bull; Residential Project</span>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p>We renovated our family kitchen and bathroom with Solidwall. Their design suggestions improved both comfort and resale value significantly.</p>
+            <h4>Mrs. Blessing Osagie</h4><span>Ugbowo &bull; Renovation Project</span>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p>The Ring Road office complex was completed on schedule and the construction quality was strong. Solidwall managed approvals and contractors brilliantly.</p>
+            <h4>Mr. Taiwo Adeleke</h4><span>Benin City &bull; Commercial Project</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container reveal">
+        <div class="cta-banner">
+          <div><h3>Ready to Build Your Dream Project?</h3><p>Get a free consultation and quote from Solidwall Construction LTD today.</p></div>
+          <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="showPage('contact')" style="background:var(--white);color:var(--accent);">Get Free Quote</button>
+            <a class="btn" href="tel:08162930106" style="background:rgba(255,255,255,0.15);color:var(--white);border:1px solid rgba(255,255,255,0.3);">Call 0816 293 0106</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-grid reveal">
+        <div>
+          <div class="logo" onclick="showPage('home')"><span>Solidwall</span><span> Construction LTD</span></div>
+          <p style="margin-top:14px;">Architectural designer and construction company delivering efficient building solutions across Edo State and Nigeria.</p>
+          <div class="footer-social">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/2348162930106" target="_blank" rel="noreferrer"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home" onclick="showPage('home')">Home</a></li>
+            <li><a href="#about" onclick="showPage('about')">About</a></li>
+            <li><a href="#services" onclick="showPage('services')">Services</a></li>
+            <li><a href="#projects" onclick="showPage('projects')">Projects</a></li>
+            <li><a href="#blog" onclick="showPage('blog')">Blog</a></li>
+            <li><a href="#contact" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Our Services</h4>
+          <ul>
+            <li>Architectural Design</li>
+            <li>Residential Construction</li>
+            <li>Commercial Buildings</li>
+            <li>Renovation &amp; Remodelling</li>
+            <li>Structural Engineering</li>
+            <li>Project Management</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>237A Ugbowo Lagos Rd</li>
+            <li>Uselu, Benin City, Edo State</li>
+            <li><a href="tel:08162930106">0816 293 0106</a></li>
+            <li>Mon &ndash; Sat: 9AM &ndash; 6PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">&copy; 2025 Solidwall Construction LTD. All Rights Reserved. | Benin City, Edo State, Nigeria.</div>
+    </footer>
+  </div>
+
+  <!-- ════════════ PAGE: ABOUT ════════════ -->
+  <div class="page" id="about">
+    <section class="hero-banner" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80');">
+      <div class="container"><div class="breadcrumbs"><span>Home</span><i class="fa-solid fa-chevron-right"></i><span>About</span></div><h2>From Design Concept to Construction Excellence</h2><p>Building a strong reputation in Edo State by delivering reliable architecture and construction for private and commercial clients.</p></div>
+    </section>
+    <section class="section">
+      <div class="container grid about-snapshot reveal">
+        <div class="about-card">
+          <h2>Our Company Story</h2>
+          <p>Established to bring disciplined construction management and refined architectural design to Benin City, Solidwall Construction LTD works with residential and commercial clients who need strong project delivery and modern building solutions.</p>
+          <p>We partner with local craftsmen, certified engineers and planning authorities to ensure every project is built with strong foundations, sound material selection and efficient schedules.</p>
+          <p>Our approach blends technical expertise with practical client communication, so owners understand cost, timeline and construction stages clearly from day one.</p>
+        </div>
+        <div class="hero-image" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1000&q=80');"></div>
+      </div>
+    </section>
+    <section class="section section-bg">
+      <div class="container">
+        <div class="section-title reveal"><h2>Mission &amp; Vision</h2></div>
+        <div class="mission-grid reveal">
+          <div class="mission-card"><h3><i class="fa-solid fa-bullseye" style="color:var(--accent);margin-right:10px;"></i>Our Mission</h3><p>To deliver safe, elegant and sustainable construction services that reflect the aspirations of clients across Benin City and southern Nigeria. We focus on honest pricing, clear planning and building systems that support long-term performance.</p></div>
+          <div class="mission-card"><h3><i class="fa-solid fa-eye" style="color:var(--accent);margin-right:10px;"></i>Our Vision</h3><p>To be recognised as the preferred partner for architectural and construction excellence in Nigeria, valued for dependable project completion and modern design solutions. We seek to expand quality building standards in every community we serve.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-title reveal"><h2>Core Values</h2><p>Principles that ensure every building project is safe, efficient and client-focused.</p></div>
+        <div class="values-grid reveal">
+          <div class="value-card"><div class="val-icon"><i class="fa-solid fa-handshake"></i></div><h3>Integrity</h3><p>Honest communication, transparent costing and reliable progress reporting for every client.</p></div>
+          <div class="value-card"><div class="val-icon"><i class="fa-solid fa-star"></i></div><h3>Quality</h3><p>Technical accuracy, durable materials and finish standards that stand up to Nigerian climate demands.</p></div>
+          <div class="value-card"><div class="val-icon"><i class="fa-solid fa-lightbulb"></i></div><h3>Innovation</h3><p>Smarter design, modern detailing and efficient construction methods that improve timelines and reduce waste.</p></div>
+          <div class="value-card"><div class="val-icon"><i class="fa-solid fa-people-group"></i></div><h3>Client-First</h3><p>Every stage structured around your goals, budget and priorities so expectations are met from concept through handover.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-bg">
+      <div class="container">
+        <div class="section-title reveal"><h2>Leadership Team</h2><p>Meet the professionals shaping our design and delivery standards.</p></div>
+        <div class="team-grid reveal">
+          <div class="team-card"><div class="team-avatar">CN</div><h4>Engr. Chidi Nwachukwu</h4><span class="team-role">MD / CEO</span><p>Chidi oversees project execution across all sites, ensuring safety, efficiency and contract compliance on every build.</p></div>
+          <div class="team-card"><div class="team-avatar">AO</div><h4>Arc. Amaka Okonkwo</h4><span class="team-role">Lead Architect</span><p>Amaka leads architectural planning, spatial design and client consultations for residential and commercial projects.</p></div>
+          <div class="team-card"><div class="team-avatar">SA</div><h4>Engr. Seun Adeyemi</h4><span class="team-role">Site Engineer</span><p>Seun manages site supervision, structural detailing and contractor coordination on every build we undertake.</p></div>
+          <div class="team-card"><div class="team-avatar">NE</div><h4>Mrs. Ngozi Eze</h4><span class="team-role">Project Manager</span><p>Ngozi manages client updates, mobilisation and handover planning to keep every project on schedule.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container reveal">
+        <div class="section-title"><h2>Professional Memberships</h2><p>Recognised by Nigeria's leading professional engineering and building bodies.</p></div>
+        <div class="certifications">
+          <div class="cert-card"><h4>COREN</h4><span>Council for the Regulation of Engineering in Nigeria</span></div>
+          <div class="cert-card"><h4>NIA</h4><span>Nigerian Institute of Architects</span></div>
+          <div class="cert-card"><h4>NIOB</h4><span>Nigerian Institute of Building</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-bg">
+      <div class="container">
+        <div class="section-title reveal"><h2>Why Choose Solidwall</h2><p>Proven delivery, local knowledge and a complete service approach.</p></div>
+        <div class="feature-grid reveal">
+          <div class="feature-block"><div class="feat-icon"><i class="fa-solid fa-trophy"></i></div><h3>Proven Track Record</h3><p>200+ projects completed for residential clients, commercial developers and institutions with excellent reviews and repeat referrals.</p></div>
+          <div class="feature-block"><div class="feat-icon"><i class="fa-solid fa-map-location-dot"></i></div><h3>Local Expertise</h3><p>Deep understanding of Edo State regulations, site conditions and trusted material vendors to keep your project on budget.</p></div>
+          <div class="feature-block"><div class="feat-icon"><i class="fa-solid fa-arrows-spin"></i></div><h3>End-to-End Service</h3><p>From architectural drawings and approvals to construction supervision and final handover — we manage the entire process.</p></div>
+        </div>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="container footer-grid reveal">
+        <div><div class="logo" onclick="showPage('home')"><span>Solidwall</span><span> Construction LTD</span></div><p style="margin-top:14px;">Architectural designer and construction company delivering efficient building solutions across Edo State and Nigeria.</p><div class="footer-social"><a href="https://facebook.com" target="_blank" rel="noreferrer"><i class="fab fa-facebook-f"></i></a><a href="https://instagram.com" target="_blank" rel="noreferrer"><i class="fab fa-instagram"></i></a><a href="https://linkedin.com" target="_blank" rel="noreferrer"><i class="fab fa-linkedin-in"></i></a></div></div>
+        <div><h4>Quick Links</h4><ul><li><a href="#home" onclick="showPage('home')">Home</a></li><li><a href="#about" onclick="showPage('about')">About</a></li><li><a href="#services" onclick="showPage('services')">Services</a></li><li><a href="#contact" onclick="showPage('contact')">Contact</a></li></ul></div>
+        <div><h4>Services</h4><ul><li>Architectural Design</li><li>Residential Construction</li><li>Commercial Buildings</li><li>Renovation &amp; Remodelling</li></ul></div>
+        <div><h4>Contact</h4><ul><li>237A Ugbowo Lagos Rd, Uselu</li><li>Benin City, Edo State</li><li><a href="tel:08162930106">0816 293 0106</a></li><li>Mon &ndash; Sat: 9AM &ndash; 6PM</li></ul></div>
+      </div>
+      <div class="container footer-bottom">&copy; 2025 Solidwall Construction LTD. All Rights Reserved. | Benin City, Edo State, Nigeria.</div>
+    </footer>
+  </div>
+
+  <!-- ════════════ PAGE: SERVICES ════════════ -->
+  <div class="page" id="services">
+    <section class="hero-banner" style="background-image:url('https://images.unsplash.com/photo-1621905251189-08b1d961b2de?auto=format&fit=crop&w=1400&q=80');">
+      <div class="container"><div class="breadcrumbs"><span>Home</span><i class="fa-solid fa-chevron-right"></i><span>Services</span></div><h2>Construction Services Built for Nigerian Growth</h2><p>Every service delivered with local insight, disciplined project management and an emphasis on strong building performance.</p></div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-title reveal"><h2>Complete Building Solutions</h2><p>From early design advice to final commissioning, Solidwall supports clients with clear stages and reliable execution.</p></div>
+        <div style="display:grid;gap:28px;" class="reveal">
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-drafting-compass"></i></div><h3>Architectural Design</h3><p>Our architectural service begins with site analysis, zoning review and design options tailored to Nigerian climate and client lifestyle. We produce floor plans, elevations and working drawings that permit efficient construction and comfortable living.</p><p>Clients receive a complete design package for planning approval and contractor handover, covering every detail from concept to specification.</p><ul><li>Site planning and concept schemes</li><li>Construction drawings and details</li><li>Permit documentation for Edo State</li><li>Design coordination with engineers</li><li>Material and finish recommendations</li></ul><button class="btn btn-primary" onclick="showPage('contact')">Request This Service</button></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-house"></i></div><h3>Residential Construction</h3><p>We build residential homes with strong foundations, reinforced concrete structures and practical interior finishes. From bungalows to duplexes, our construction process is focused on quality, cost control and delivering a beautiful, durable home.</p><p>We coordinate artisans, electrical and plumbing trades with clear project milestones and regular client communication throughout.</p><ul><li>New home building packages</li><li>Structural reinforcement and foundation work</li><li>Interior and exterior finishing</li><li>Lighting and utility installation</li><li>Project handover with client walk-through</li></ul><button class="btn btn-primary" onclick="showPage('contact')">Request This Service</button></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-building"></i></div><h3>Commercial Buildings</h3><p>Our commercial building service supports offices, retail complexes and institutional facilities with efficient structural design. We address circulation, parking, safety and finishes for a professional work environment.</p><p>Each project is developed to meet functional requirements and support lasting occupancy for growing Nigerian businesses.</p><ul><li>Office and retail development planning</li><li>Structural and foundation engineering</li><li>Facility services coordination</li><li>Compliance with commercial building standards</li><li>Project supervision and commissioning</li></ul><button class="btn btn-primary" onclick="showPage('contact')">Request This Service</button></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-helmet-safety"></i></div><h3>Renovation &amp; Remodelling</h3><p>Improving existing homes or workplaces requires careful assessment of structure, finishes and services. We deliver renovation plans that preserve value while modernising space and improving comfort.</p><p>Every remodelling project includes clear scope definitions and reliable workmanship oversight from start to completion.</p><ul><li>Kitchen and bathroom upgrades</li><li>Room reconfiguration and finishes</li><li>Facade improvement works</li><li>Electrical and plumbing refurbishment</li><li>Material sourcing and supervision</li></ul><button class="btn btn-primary" onclick="showPage('contact')">Request This Service</button></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-shield-halved"></i></div><h3>Structural Engineering</h3><p>Solidwall's structural engineering service delivers safe load-bearing systems and durable reinforcement design. We assess soil, foundation options and concrete specifications for strong building performance.</p><p>Our engineers collaborate closely with architects and builders on every stage of design and construction delivery.</p><ul><li>Load-bearing analysis and beam design</li><li>Reinforced concrete detailing</li><li>Foundation and slab specification</li><li>Construction monitoring and inspections</li><li>Structural safety certification</li></ul><button class="btn btn-primary" onclick="showPage('contact')">Request This Service</button></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-clipboard-list"></i></div><h3>Project Management &amp; Supervision</h3><p>Our project management service keeps contractors aligned, quality checked and schedules controlled through the construction lifecycle. We track milestones, manage procurement and resolve construction challenges quickly.</p><p>Clients receive regular reports and a coordinated delivery plan from mobilisation through to final handover.</p><ul><li>Construction programme management</li><li>Site supervision and quality checks</li><li>Contractor coordination</li><li>Cost monitoring and material approvals</li><li>Final handover inspection</li></ul><button class="btn btn-primary" onclick="showPage('contact')">Request This Service</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-bg">
+      <div class="container">
+        <div class="section-title reveal"><h2>Our Construction Process</h2><p>Every project follows a clear timeline that helps owners understand progress from first meeting to handover.</p></div>
+        <div class="process-grid reveal">
+          <div class="process-step"><div class="step-num">1</div><h4>Consultation</h4><p>We listen to your goals, site conditions and budget to define the right scope of work.</p></div>
+          <div class="process-step"><div class="step-num">2</div><h4>Design</h4><p>Architectural drawings, structural plans and finish proposals are developed for client approval.</p></div>
+          <div class="process-step"><div class="step-num">3</div><h4>Approval</h4><p>We support permit submission, zoning review and regulatory approvals relevant to Edo State.</p></div>
+          <div class="process-step"><div class="step-num">4</div><h4>Construction</h4><p>Site works, concrete, blockwork and finishes executed by experienced, supervised site teams.</p></div>
+          <div class="process-step"><div class="step-num">5</div><h4>Handover</h4><p>Final inspections, client walkthrough and complete project documentation before handover.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container reveal">
+        <div class="cta-banner">
+          <div><h3>Ready to Start Your Project?</h3><p>Contact Solidwall Construction LTD today for a free consultation and detailed quote.</p></div>
+          <div class="cta-buttons"><button class="btn" onclick="showPage('contact')" style="background:var(--white);color:var(--accent);">Get Free Quote</button><a class="btn" href="tel:08162930106" style="background:rgba(255,255,255,0.15);color:var(--white);border:1px solid rgba(255,255,255,0.3);">Call Us Now</a></div>
+        </div>
+      </div>
+    </section>
+    <footer class="footer"><div class="container footer-grid reveal"><div><div class="logo" onclick="showPage('home')"><span>Solidwall</span><span> Construction LTD</span></div><p style="margin-top:14px;">Architectural designer and construction company delivering efficient building solutions across Edo State and Nigeria.</p></div><div><h4>Quick Links</h4><ul><li><a href="#home" onclick="showPage('home')">Home</a></li><li><a href="#about" onclick="showPage('about')">About</a></li><li><a href="#projects" onclick="showPage('projects')">Projects</a></li><li><a href="#contact" onclick="showPage('contact')">Contact</a></li></ul></div><div><h4>Services</h4><ul><li>Architectural Design</li><li>Residential Construction</li><li>Commercial Buildings</li><li>Renovation &amp; Remodelling</li></ul></div><div><h4>Contact</h4><ul><li>237A Ugbowo Lagos Rd, Uselu</li><li>Benin City, Edo State</li><li><a href="tel:08162930106">0816 293 0106</a></li><li>Mon &ndash; Sat: 9AM &ndash; 6PM</li></ul></div></div><div class="container footer-bottom">&copy; 2025 Solidwall Construction LTD. All Rights Reserved. | Benin City, Edo State, Nigeria.</div></footer>
+  </div>
+
+  <!-- ════════════ PAGE: PROJECTS ════════════ -->
+  <div class="page" id="projects">
+    <section class="hero-banner" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80');">
+      <div class="container"><div class="breadcrumbs"><span>Home</span><i class="fa-solid fa-chevron-right"></i><span>Projects</span></div><h2>Our Project Portfolio</h2><p>Explore residential, commercial and renovation work across Benin City, Asaba, Warri, Ekpoma and Uromi.</p></div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="project-filter reveal">
+          <button class="filter-button active" onclick="filterProjects('all',this)">All</button>
+          <button class="filter-button" onclick="filterProjects('residential',this)">Residential</button>
+          <button class="filter-button" onclick="filterProjects('commercial',this)">Commercial</button>
+          <button class="filter-button" onclick="filterProjects('renovation',this)">Renovation</button>
+          <button class="filter-button" onclick="filterProjects('ongoing',this)">Ongoing</button>
+        </div>
+        <div class="project-gallery reveal" id="projectGallery">
+          <div class="project-card" data-cat="residential">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="4-Bedroom Duplex">
+            <div class="project-overlay"><h4>4-Bedroom Duplex</h4><p>GRA Benin</p></div>
+            <div class="project-summary"><span class="tag">Residential</span><h4>4-Bedroom Duplex</h4><p>Luxury residence with contemporary finishes and reinforced concrete structure.</p><div class="project-loc"><i class="fa-solid fa-location-dot"></i> GRA Benin</div><button onclick="openModal('4-Bedroom Duplex','GRA Benin','Residential','A luxury four-bedroom residence with contemporary finishes and reinforced concrete structure. The design balances modern aesthetics with practical family living.','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80')">View Details</button></div>
+          </div>
+          <div class="project-card" data-cat="commercial">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=800&q=80" alt="Zenith Plaza">
+            <div class="project-overlay"><h4>Zenith Plaza Office Complex</h4><p>Ring Road Benin</p></div>
+            <div class="project-summary"><span class="tag">Commercial</span><h4>Zenith Plaza Office Complex</h4><p>Mixed-use office complex designed for efficient circulation and corporate operations.</p><div class="project-loc"><i class="fa-solid fa-location-dot"></i> Ring Road, Benin City</div><button onclick="openModal('Zenith Plaza Office Complex','Ring Road, Benin City','Commercial','A mixed-use office complex with modern facade, efficient circulation and secure parking. Designed to support flexible office layouts and professional services.','https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=900&q=80')">View Details</button></div>
+          </div>
+          <div class="project-card" data-cat="residential">
+            <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80" alt="Modern Bungalow">
+            <div class="project-overlay"><h4>Modern Bungalow</h4><p>Ugbowo, Benin City</p></div>
+            <div class="project-summary"><span class="tag">Residential</span><h4>Modern Bungalow</h4><p>Single-storey modern bungalow with open-plan living and generous natural light.</p><div class="project-loc"><i class="fa-solid fa-location-dot"></i> Ugbowo, Benin City</div><button onclick="openModal('Modern Bungalow','Ugbowo, Benin City','Residential','A single-storey modern bungalow with open-plan living spaces and generous natural light. Designed with energy efficiency, secure perimeter walls and comfortable family living in mind.','https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80')">View Details</button></div>
+          </div>
+          <div class="project-card" data-cat="renovation">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80" alt="Kitchen Renovation">
+            <div class="project-overlay"><h4>Kitchen &amp; Bath Renovation</h4><p>Sapele Road, Benin</p></div>
+            <div class="project-summary"><span class="tag">Renovation</span><h4>Kitchen &amp; Bath Renovation</h4><p>Full renovation with premium finishes, new plumbing layouts and modern lighting.</p><div class="project-loc"><i class="fa-solid fa-location-dot"></i> Sapele Road, Benin City</div><button onclick="openModal('Kitchen and Bath Renovation','Sapele Road, Benin City','Renovation','A complete renovation transforming kitchen and bathroom spaces with premium finishes, new ceramic tiles, sanitary fittings and improved lighting systems throughout.','https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80')">View Details</button></div>
+          </div>
+          <div class="project-card" data-cat="commercial">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Bank Branch">
+            <div class="project-overlay"><h4>First Bank Branch</h4><p>Asaba, Delta State</p></div>
+            <div class="project-summary"><span class="tag">Commercial</span><h4>First Bank Branch</h4><p>Secure bank branch with modern client areas, teller stations and safe room.</p><div class="project-loc"><i class="fa-solid fa-location-dot"></i> Asaba, Delta State</div><button onclick="openModal('First Bank Branch','Asaba, Delta State','Commercial','A secure bank branch with modern client areas, teller stations and service circulation designed to meet financial institution standards and local safety requirements.','https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80')">View Details</button></div>
+          </div>
+          <div class="project-card" data-cat="residential">
+            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Terrace Housing">
+            <div class="project-overlay"><h4>6-Unit Terrace Housing</h4><p>Ekpoma, Edo State</p></div>
+            <div class="project-summary"><span class="tag">Residential</span><h4>6-Unit Terrace Housing</h4><p>Terrace housing with compact, efficient homes and modern communal spaces.</p><div class="project-loc"><i class="fa-solid fa-location-dot"></i> Ekpoma, Edo State</div><button onclick="openModal('6-Unit Terrace Housing','Ekpoma, Edo State','Residential','A terrace housing project offering compact, efficient homes with modern communal spaces. Solidwall managed civil works oversight and interior fit-out for all six residential units.','https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80')">View Details</button></div>
+          </div>
+          <div class="project-card" data-cat="ongoing">
+            <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=80" alt="Warehouse">
+            <div class="project-overlay"><h4>Warehouse Facility</h4><p>Warri, Delta State</p></div>
+            <div class="project-summary"><span class="tag">Ongoing</span><h4>Warehouse Facility</h4><p>Large industrial storage facility with efficient load-bearing systems and loading bays.</p><div class="project-loc"><i class="fa-solid fa-location-dot"></i> Warri, Delta State</div><button onclick="openModal('Warehouse Facility','Warri, Delta State','Ongoing','A large industrial storage facility designed with efficient load-bearing systems and high loading capacity. The project is in progress with steel reinforcement and durable concrete slab works ongoing.','https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=900&q=80')">View Details</button></div>
+          </div>
+          <div class="project-card" data-cat="ongoing">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Executive Duplex">
+            <div class="project-overlay"><h4>Executive Duplex</h4><p>New Benin City</p></div>
+            <div class="project-summary"><span class="tag">Ongoing</span><h4>Executive Duplex</h4><p>Premium executive duplex with refined finishes and modern structural design underway.</p><div class="project-loc"><i class="fa-solid fa-location-dot"></i> New Benin City</div><button onclick="openModal('Executive Duplex','New Benin City','Ongoing','A premium executive duplex currently under construction, with expert quality control on blockwork, roofing and interior finishes. Expected completion in Q4 2025.','https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80')">View Details</button></div>
+          </div>
+          <div class="project-card" data-cat="renovation">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80" alt="School Block">
+            <div class="project-overlay"><h4>School Block Extension</h4><p>Uromi, Edo State</p></div>
+            <div class="project-summary"><span class="tag">Renovation</span><h4>School Block Extension</h4><p>School extension expanding classroom capacity and improving student circulation areas.</p><div class="project-loc"><i class="fa-solid fa-location-dot"></i> Uromi, Edo State</div><button onclick="openModal('School Block Extension','Uromi, Edo State','Renovation','A school extension project designed to expand classroom capacity and improve student circulation. Solidwall managed the build to minimise disruption while delivering quality finishes.','https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80')">View Details</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-bg">
+      <div class="container reveal">
+        <div class="cta-banner"><div><h3>Have a Project in Mind?</h3><p>Let Solidwall Construction LTD help you turn your vision into a built reality.</p></div><div class="cta-buttons"><button class="btn" onclick="showPage('contact')" style="background:var(--white);color:var(--accent);">Get Free Quote</button></div></div>
+      </div>
+    </section>
+    <footer class="footer"><div class="container footer-grid"><div><div class="logo" onclick="showPage('home')"><span>Solidwall</span><span> Construction LTD</span></div><p style="margin-top:14px;">Architectural designer and construction company delivering efficient building solutions across Edo State.</p></div><div><h4>Quick Links</h4><ul><li><a href="#home" onclick="showPage('home')">Home</a></li><li><a href="#about" onclick="showPage('about')">About</a></li><li><a href="#services" onclick="showPage('services')">Services</a></li><li><a href="#contact" onclick="showPage('contact')">Contact</a></li></ul></div><div><h4>Services</h4><ul><li>Architectural Design</li><li>Residential Construction</li><li>Commercial Buildings</li><li>Renovation &amp; Remodelling</li></ul></div><div><h4>Contact</h4><ul><li>237A Ugbowo Lagos Rd, Uselu</li><li>Benin City, Edo State</li><li><a href="tel:08162930106">0816 293 0106</a></li></ul></div></div><div class="container footer-bottom">&copy; 2025 Solidwall Construction LTD. All Rights Reserved. | Benin City, Edo State, Nigeria.</div></footer>
+  </div>
+
+  <!-- ════════════ PAGE: TESTIMONIALS ════════════ -->
+  <div class="page" id="testimonials">
+    <section class="hero-banner" style="background-image:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1400&q=80');">
+      <div class="container"><div class="breadcrumbs"><span>Home</span><i class="fa-solid fa-chevron-right"></i><span>Testimonials</span></div><h2>What Our Clients Say</h2><p>Trusted performance delivered with strong communication and quality workmanship across Edo and Delta States.</p></div>
+    </section>
+    <section class="section">
+      <div class="container reveal">
+        <div class="rating-summary-block">
+          <div class="rating-big"><h2>4.9</h2><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div><p>Based on 36 Google Reviews</p></div>
+          <div class="rating-bars">
+            <div class="rating-line"><label><span>5 Stars</span><span>30 reviews</span></label><div class="bar-track"><div class="bar-fill" style="width:83%"></div></div></div>
+            <div class="rating-line"><label><span>4 Stars</span><span>4 reviews</span></label><div class="bar-track"><div class="bar-fill" style="width:11%"></div></div></div>
+            <div class="rating-line"><label><span>3 Stars</span><span>2 reviews</span></label><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div></div>
+            <div class="rating-line"><label><span>2 Stars</span><span>0 reviews</span></label><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div></div>
+            <div class="rating-line"><label><span>1 Star</span><span>0 reviews</span></label><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-bg">
+      <div class="container testimonial-grid reveal">
+        <div class="testimonial-card"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>Solidwall managed our new home from the foundation through the finishings with complete care. Their local sourcing knowledge kept the project efficient and on budget.</p><h4>Mrs. Ifeoma Udo</h4><span>New Benin City &bull; Residential &bull; May 2025</span></div>
+        <div class="testimonial-card"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>The renovation of our office reception was handled professionally, with excellent attention to existing structure and client comfort. Highly recommended.</p><h4>Engr. Victor Asemota</h4><span>Ring Road, Benin &bull; Commercial &bull; March 2025</span></div>
+        <div class="testimonial-card"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>The team completed our shop fit-out in Asaba with careful construction oversight and a reliable finish schedule. Everything was done cleanly and on time.</p><h4>Mr. Emeka Okoye</h4><span>Asaba, Delta State &bull; Commercial &bull; April 2025</span></div>
+        <div class="testimonial-card"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>Our bungalow was delivered to high standard. The team communicated clearly and consistently at every stage — from foundation to final handover.</p><h4>Mrs. Janet Igho</h4><span>Ugbowo, Benin &bull; Residential &bull; January 2025</span></div>
+        <div class="testimonial-card"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>Solidwall handled the site management and material delivery for our school extension with professionalism and strong scheduling. Students are very happy with the new classrooms.</p><h4>Mrs. Helen Idah</h4><span>Uromi, Edo State &bull; Renovation &bull; February 2025</span></div>
+        <div class="testimonial-card"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>The executive duplex construction has excellent structural quality and finish. The Solidwall team resolved all site challenges quickly and efficiently.</p><h4>Mr. Chuks Nwosu</h4><span>New Benin City &bull; Ongoing &bull; 2025</span></div>
+        <div class="testimonial-card"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>Working with Solidwall on our commercial plaza was a great experience. They delivered on every promise and the building quality is exceptional.</p><h4>Chief Benson Omoregie</h4><span>Benin City &bull; Commercial &bull; 2024</span></div>
+        <div class="testimonial-card"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>Our kitchen renovation was completed beautifully. Solidwall's team respected our home, kept everything tidy, and the final result exceeded our expectations.</p><h4>Mrs. Adaeze Nwosu</h4><span>Sapele Road, Benin &bull; Renovation &bull; 2024</span></div>
+        <div class="testimonial-card"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div><p>Very professional team. They guided us through every stage of the permit process and ensured our duplex was built exactly to specification. Great value for money.</p><h4>Engr. Remi Afolabi</h4><span>GRA Benin &bull; Residential &bull; 2024</span></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container reveal">
+        <div class="video-placeholder"><div class="play-btn"><i class="fa-solid fa-play"></i></div><h4>Client Video Testimonial &mdash; Engr. Chukwuemeka Obi, GRA Benin Duplex Project</h4><p>Watch how Solidwall Construction transformed his vision into a stunning reality.</p></div>
+        <div class="reviews-cta"><h3>Satisfied with Our Work?</h3><p>Help others find a trusted construction partner by sharing your experience on Google.</p><a class="btn btn-primary" href="https://g.page/r/solidwall" target="_blank" rel="noreferrer"><i class="fa-brands fa-google"></i> Leave a Google Review</a></div>
+      </div>
+    </section>
+    <footer class="footer"><div class="container footer-grid"><div><div class="logo" onclick="showPage('home')"><span>Solidwall</span><span> Construction LTD</span></div><p style="margin-top:14px;">Trusted by clients across Benin City, Edo State and Nigeria.</p></div><div><h4>Quick Links</h4><ul><li><a href="#home" onclick="showPage('home')">Home</a></li><li><a href="#services" onclick="showPage('services')">Services</a></li><li><a href="#projects" onclick="showPage('projects')">Projects</a></li><li><a href="#contact" onclick="showPage('contact')">Contact</a></li></ul></div><div><h4>Services</h4><ul><li>Architectural Design</li><li>Residential Construction</li><li>Commercial Buildings</li><li>Renovation &amp; Remodelling</li></ul></div><div><h4>Contact</h4><ul><li>237A Ugbowo Lagos Rd, Uselu</li><li>Benin City, Edo State</li><li><a href="tel:08162930106">0816 293 0106</a></li></ul></div></div><div class="container footer-bottom">&copy; 2025 Solidwall Construction LTD. All Rights Reserved.</div></footer>
+  </div>
+
+  <!-- ════════════ PAGE: BLOG ════════════ -->
+  <div class="page" id="blog">
+    <section class="hero-banner" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80');">
+      <div class="container"><div class="breadcrumbs"><span>Home</span><i class="fa-solid fa-chevron-right"></i><span>Blog</span></div><h2>News &amp; Insights</h2><p>Practical articles on construction planning, approvals and architecture trends in Edo State and Nigeria.</p></div>
+    </section>
+    <section class="section">
+      <div class="container blog-layout">
+        <div>
+          <div class="blog-grid reveal" id="blogGrid">
+            <article class="blog-post"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Foundation"><div class="blog-body"><span class="tag">Construction Tips</span><h3>How to Choose the Right Foundation for Your Home in Benin City</h3><p>Soil type, rainfall and budget all influence foundation design for reliable homes in Edo State.</p><div class="blog-meta">Amaka Okonkwo &bull; June 2025</div><button class="btn btn-dark" onclick="openArticle(0)">Read More</button></div></article>
+            <article class="blog-post"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Modern house"><div class="blog-body"><span class="tag">Design Trends</span><h3>5 Modern Architecture Trends Transforming Nigerian Homes in 2025</h3><p>Design ideas redefining comfort, energy efficiency and tropical aesthetics in Nigerian housing.</p><div class="blog-meta">Ngozi Eze &bull; May 2025</div><button class="btn btn-dark" onclick="openArticle(1)">Read More</button></div></article>
+            <article class="blog-post"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=800&q=80" alt="Plaza"><div class="blog-body"><span class="tag">Company News</span><h3>Solidwall Construction Completes Landmark Plaza on Ring Road</h3><p>Our latest commercial project delivering efficient office space with durable modern finishes.</p><div class="blog-meta">Chidi Nwachukwu &bull; April 2025</div><button class="btn btn-dark" onclick="openArticle(2)">Read More</button></div></article>
+            <article class="blog-post"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80" alt="Permits"><div class="blog-body"><span class="tag">Construction Tips</span><h3>Understanding Building Permits and Approvals in Edo State</h3><p>A practical guide to the approval process and documentation requirements for new construction.</p><div class="blog-meta">Seun Adeyemi &bull; March 2025</div><button class="btn btn-dark" onclick="openArticle(3)">Read More</button></div></article>
+            <article class="blog-post"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Architect"><div class="blog-body"><span class="tag">Design Trends</span><h3>Why Hiring a Certified Architect Saves You Money Long-Term</h3><p>Design oversight and planning can reduce costly mistakes and improve construction value significantly.</p><div class="blog-meta">Amaka Okonkwo &bull; February 2025</div><button class="btn btn-dark" onclick="openArticle(4)">Read More</button></div></article>
+            <article class="blog-post"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80" alt="Handover"><div class="blog-body"><span class="tag">Company News</span><h3>From Blueprint to Handover: Inside a Solidwall Project</h3><p>Follow the steps we use to guide clients from initial concept through final completion and occupancy.</p><div class="blog-meta">Ngozi Eze &bull; January 2025</div><button class="btn btn-dark" onclick="openArticle(5)">Read More</button></div></article>
+          </div>
+          <div id="fullArticle"></div>
+        </div>
+        <aside class="blog-sidebar">
+          <div class="sidebar-card reveal"><h4>Recent Posts</h4><ul class="sidebar-list"><li>How to Choose the Right Foundation for Your Home in Benin City</li><li>5 Modern Architecture Trends Transforming Nigerian Homes in 2025</li><li>Solidwall Construction Completes Landmark Plaza on Ring Road</li><li>Understanding Building Permits and Approvals in Edo State</li></ul></div>
+          <div class="sidebar-card reveal"><h4>Categories</h4><ul class="sidebar-list"><li>Construction Tips (2)</li><li>Design Trends (2)</li><li>Company News (2)</li></ul></div>
+          <div class="sidebar-card reveal"><h4>Newsletter</h4><p style="color:var(--light-text);font-size:0.9rem;margin-bottom:14px;">Subscribe for updates on design ideas and construction best practice for Nigerian projects.</p><form class="newsletter-form" onsubmit="event.preventDefault();this.innerHTML='<p style=\'color:var(--accent);font-weight:600;\'>Thank you for subscribing!</p>'"><input type="email" placeholder="Email address" required /><button type="submit">Subscribe</button></form></div>
+        </aside>
+      </div>
+    </section>
+    <footer class="footer"><div class="container footer-grid"><div><div class="logo" onclick="showPage('home')"><span>Solidwall</span><span> Construction LTD</span></div><p style="margin-top:14px;">Architectural designer and construction company delivering efficient building solutions across Edo State.</p></div><div><h4>Quick Links</h4><ul><li><a href="#home" onclick="showPage('home')">Home</a></li><li><a href="#about" onclick="showPage('about')">About</a></li><li><a href="#services" onclick="showPage('services')">Services</a></li><li><a href="#contact" onclick="showPage('contact')">Contact</a></li></ul></div><div><h4>Services</h4><ul><li>Architectural Design</li><li>Residential Construction</li><li>Commercial Buildings</li><li>Renovation &amp; Remodelling</li></ul></div><div><h4>Contact</h4><ul><li>237A Ugbowo Lagos Rd, Uselu</li><li>Benin City, Edo State</li><li><a href="tel:08162930106">0816 293 0106</a></li></ul></div></div><div class="container footer-bottom">&copy; 2025 Solidwall Construction LTD. All Rights Reserved.</div></footer>
+  </div>
+
+  <!-- ════════════ PAGE: CONTACT ════════════ -->
+  <div class="page" id="contact">
+    <section class="hero-banner" style="background-image:url('https://images.unsplash.com/photo-1521791055366-0d553872125f?auto=format&fit=crop&w=1400&q=80');">
+      <div class="container"><div class="breadcrumbs"><span>Home</span><i class="fa-solid fa-chevron-right"></i><span>Contact</span></div><h2>Get In Touch</h2><p>Reach our team in Benin City for architecture advice, construction planning and a free consultation.</p></div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="info-grid reveal">
+          <div class="info-card"><div class="info-icon"><i class="fa-solid fa-location-dot"></i></div><h3>Our Address</h3><p>237A Ugbowo Lagos Rd, Uselu, Benin City 300103, Edo State, Nigeria</p></div>
+          <div class="info-card"><div class="info-icon"><i class="fa-solid fa-phone"></i></div><h3>Phone</h3><p><a href="tel:08162930106" style="color:var(--accent);font-weight:600;">0816 293 0106</a></p></div>
+          <div class="info-card"><div class="info-icon"><i class="fa-solid fa-clock"></i></div><h3>Working Hours</h3><p>Monday &ndash; Saturday: 9AM &ndash; 6PM<br>Sunday: Closed</p></div>
+        </div>
+        <div class="contact-grid reveal">
+          <div class="contact-form">
+            <h3>Send Us a Message</h3>
+            <form id="contactForm" novalidate>
+              <div class="form-group"><label>Full Name *</label><input id="fname" type="text" placeholder="Your full name" /><span class="error-text" id="errName"></span></div>
+              <div class="form-group"><label>Email Address *</label><input id="femail" type="email" placeholder="name@example.com" /><span class="error-text" id="errEmail"></span></div>
+              <div class="form-group"><label>Phone Number *</label><input id="fphone" type="tel" placeholder="08012345678" /><span class="error-text" id="errPhone"></span></div>
+              <div class="form-group"><label>Service Interested In *</label><select id="fservice"><option value="">-- Select a Service --</option><option>Architectural Design</option><option>Residential Construction</option><option>Commercial Buildings</option><option>Renovation &amp; Remodelling</option><option>Structural Engineering</option><option>Project Management</option></select><span class="error-text" id="errService"></span></div>
+              <div class="form-group"><label>Project Type</label><select id="fptype"><option>Residential</option><option>Commercial</option><option>Renovation</option><option>Other</option></select></div>
+              <div class="form-group"><label>Budget Range</label><select id="fbudget"><option>Below &#8358;5M</option><option>&#8358;5M &ndash; &#8358;20M</option><option>&#8358;20M &ndash; &#8358;50M</option><option>&#8358;50M &ndash; &#8358;100M</option><option>Above &#8358;100M</option></select></div>
+              <div class="form-group"><label>Message *</label><textarea id="fmessage" placeholder="Tell us about your project (minimum 20 characters)"></textarea><span class="error-text" id="errMsg"></span></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+            <div id="successMsg" class="success-message" style="display:none;"></div>
+          </div>
+          <div class="map-card reveal">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3972.1314275082117!2d5.614110014267489!3d6.314987523333465!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1040d1cbc4078c27%3A0x3d7656ee85ed3ccb!2sUgbowo%20Lagos%20Rd%2C%20Benin%20City%2C%20Nigeria!5e0!3m2!1sen!2sng!4v1718000000000!5m2!1sen!2sng" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Solidwall Construction Location"></iframe>
+            <a class="btn btn-primary" href="https://wa.me/2348162930106?text=Hello%20Solidwall%20Construction%2C%20I%27d%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noreferrer" style="width:100%;justify-content:center;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+            <div class="social-row">
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="section-title reveal" style="margin-top:60px;"><h2>Frequently Asked Questions</h2><p>Common questions about working with Solidwall Construction LTD.</p></div>
+        <div class="faq-wrap reveal">
+          <div class="faq-item open"><div class="faq-question" onclick="toggleFaq(this)"><h4>What areas do you serve?</h4><span class="faq-icon">&minus;</span></div><div class="faq-answer"><div class="faq-answer-inner">We serve Benin City, Ugbowo, Ring Road, GRA, Asaba, Warri, Ekpoma, Uromi, Sapele and other locations across Edo State and neighbouring Delta State.</div></div></div>
+          <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><h4>How long does a typical construction project take?</h4><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Duration depends on scope. A residential build typically takes 10&ndash;14 months while renovations can take 6&ndash;12 weeks. We provide a detailed schedule during the planning phase.</div></div></div>
+          <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><h4>Do you provide drawings before construction begins?</h4><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Yes. We deliver architectural drawings, structural plans and permit documentation before construction begins so you can review and approve every detail of the project.</div></div></div>
+          <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><h4>What is your payment structure?</h4><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">We agree on a staged payment plan aligned with project milestones such as foundation completion, roof completion and handover. This ensures transparency and helps manage cash flow effectively.</div></div></div>
+          <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><h4>Do you use local or imported materials?</h4><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">We prioritise quality local materials and trusted suppliers, while sourcing imported finishes only where they improve durability and design consistency for the client.</div></div></div>
+          <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><h4>Is there a warranty on completed projects?</h4><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Yes. We offer a workmanship warranty for completed construction work and support clients with post-handover service on technical issues that may arise after completion.</div></div></div>
+        </div>
+      </div>
+    </section>
+    <footer class="footer"><div class="container footer-grid"><div><div class="logo" onclick="showPage('home')"><span>Solidwall</span><span> Construction LTD</span></div><p style="margin-top:14px;">Architectural designer and construction company delivering efficient building solutions across Edo State and Nigeria.</p><div class="footer-social"><a href="https://facebook.com" target="_blank" rel="noreferrer"><i class="fab fa-facebook-f"></i></a><a href="https://instagram.com" target="_blank" rel="noreferrer"><i class="fab fa-instagram"></i></a><a href="https://linkedin.com" target="_blank" rel="noreferrer"><i class="fab fa-linkedin-in"></i></a></div></div><div><h4>Quick Links</h4><ul><li><a href="#home" onclick="showPage('home')">Home</a></li><li><a href="#about" onclick="showPage('about')">About</a></li><li><a href="#services" onclick="showPage('services')">Services</a></li><li><a href="#projects" onclick="showPage('projects')">Projects</a></li></ul></div><div><h4>Services</h4><ul><li>Architectural Design</li><li>Residential Construction</li><li>Commercial Buildings</li><li>Renovation &amp; Remodelling</li><li>Structural Engineering</li><li>Project Management</li></ul></div><div><h4>Contact</h4><ul><li>237A Ugbowo Lagos Rd, Uselu</li><li>Benin City 300103, Edo State</li><li><a href="tel:08162930106">0816 293 0106</a></li><li>Mon &ndash; Sat: 9AM &ndash; 6PM</li></ul></div></div><div class="container footer-bottom">&copy; 2025 Solidwall Construction LTD. All Rights Reserved. | Benin City, Edo State, Nigeria.</div></footer>
+  </div>
+
+  <!-- ════════ PROJECT MODAL ════════ -->
+  <div class="modal-overlay" id="projectModal" onclick="handleModalClick(event)">
+    <div class="modal-window">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <img id="modalImg" src="" alt="Project" />
+      <div class="modal-content">
+        <span class="tag" id="modalCat"></span>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-loc"><i class="fa-solid fa-location-dot"></i><span id="modalLoc"></span></p>
+        <p id="modalDesc"></p>
+        <ul><li>Site survey and feasibility review</li><li>Approved structural and architectural design</li><li>Quality-controlled construction execution</li><li>Regular client progress updates</li><li>Final handover and post-completion support</li></ul>
+        <button class="btn btn-primary" onclick="showPage('contact');closeModal();" style="width:100%;justify-content:center;">Request a Quote</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ FLOATING WHATSAPP ════════ -->
+  <div class="whatsapp-floating">
+    <a href="https://wa.me/2348162930106?text=Hello%20Solidwall%20Construction%2C%20I%27d%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+      <i class="fab fa-whatsapp" style="font-size:1.6rem;"></i>
+      <span class="tooltip">Chat with us on WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    // ══ ARTICLES DATA ══
+    var articles = [
+      {
+        title: 'How to Choose the Right Foundation for Your Home in Benin City',
+        img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
+        cat: 'Construction Tips', author: 'Amaka Okonkwo', date: 'June 2025',
+        body: [
+          'Selecting the right foundation begins with an accurate soil assessment. In Benin City, the subsoil varies from clay to sandy loam, so a geotechnical review ensures the foundation type matches site conditions and provides long-term stability.',
+          'For compact residential plots, reinforced concrete strip footings and ground beams are reliable and durable options. The design should account for rainfall, drainage and the weight of the structure to avoid settlement problems over time.',
+          'We recommend maintaining a consistent concrete mix, using quality reinforcement and properly curing the slab. This is especially important in Nigeria\'s warm climate to prevent cracks and long-term structural damage.',
+          'A well-designed foundation also supports plumbing and service routing. Planning conduits and utility access before concrete pours reduces costly changes later in the build process and helps keep the project on schedule.',
+          'Your builder should coordinate the foundation design with the architectural layout and structural engineer to ensure the home remains secure, stable and ready for the next construction stages with full confidence.'
+        ]
+      },
+      {
+        title: '5 Modern Architecture Trends Transforming Nigerian Homes in 2025',
+        img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+        cat: 'Design Trends', author: 'Ngozi Eze', date: 'May 2025',
+        body: [
+          'Nigerian homes are embracing clean lines, natural materials and generous outdoor connections. Modern architecture in 2025 blends tropical comfort with minimalist proportions that feel both contemporary and rooted in local tradition.',
+          'Open-plan living is gaining traction, allowing families to share space while encouraging natural airflow. This layout works particularly well with covered verandas, shaded courtyards and well-positioned windows.',
+          'Large windows and well-considered shading reduce heat gain while improving daylight. Local stone finishes and timber accents add warmth and character without sacrificing the durability needed in Nigerian climatic conditions.',
+          'Many clients now request energy-efficient cooling strategies and sustainable materials, such as reflective roofing and insulated walls, to improve daily comfort and reduce long-term utility costs significantly.',
+          'Thoughtful design also includes secure perimeter walls, proper site drainage and a balanced street presence that integrates the building into its neighbourhood responsibly while meeting the homeowner\'s privacy requirements.'
+        ]
+      },
+      {
+        title: 'Solidwall Construction Completes Landmark Plaza on Ring Road',
+        img: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1200&q=80',
+        cat: 'Company News', author: 'Chidi Nwachukwu', date: 'April 2025',
+        body: [
+          'The Zenith Plaza office complex on Ring Road combines commercial practicality with a modern facade. The building is designed to support flexible offices and professional services across multiple floors.',
+          'Our team focused on efficient space planning, secure access and a strong structural frame to support future expansion as tenant needs grow and the business district continues to develop.',
+          'The construction process included coordination with local authorities, regular site inspections and strict quality control on finishes and mechanical services throughout every stage of the build.',
+          'Clients praised the final result for its balanced mix of function and visual appeal, with well-managed parking, easy internal circulation and high-quality finishes that meet corporate expectations.',
+          'This completion reinforces Solidwall\'s ability to deliver significant commercial projects in Benin City and demonstrates our capacity to manage complex multi-floor construction with precision and care.'
+        ]
+      },
+      {
+        title: 'Understanding Building Permits and Approvals in Edo State',
+        img: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80',
+        cat: 'Construction Tips', author: 'Seun Adeyemi', date: 'March 2025',
+        body: [
+          'Obtaining approvals in Edo State starts with site verification and submission of architectural drawings. Local authorities review plans against zoning and development control standards before any construction can legally begin.',
+          'Registered professionals such as architects and engineers should prepare the documents to avoid delays. This includes site plans, floor plans, structural drawings and detailed building specifications.',
+          'Material selections and setback requirements are examined closely by approving authorities. Ensuring compliance with these factors from the outset helps secure the permit efficiently and avoids costly redesigns.',
+          'Solidwall supports clients by handling permit follow-up and coordinating with planning officers directly, so construction can begin without unnecessary hold-ups or administrative complications.',
+          'A clear approval process saves time and keeps project costs under control, especially when building in established residential and commercial areas of Benin City where regulations are strictly enforced.'
+        ]
+      },
+      {
+        title: 'Why Hiring a Certified Architect Saves You Money Long-Term',
+        img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80',
+        cat: 'Design Trends', author: 'Amaka Okonkwo', date: 'February 2025',
+        body: [
+          'Engaging a certified architect helps avoid costly design mistakes before construction begins. Their experience ensures spaces are functional, structurally sound and compliant with Nigerian building regulations from the start.',
+          'Architects can identify opportunities for energy savings, durable materials and efficient layouts that reduce waste during construction and deliver better value over the full lifespan of the building.',
+          'Proper design documentation gives builders a clear guide, which reduces change orders on site and avoids expensive rework that can push timelines out and inflate construction budgets significantly.',
+          'Architectural oversight also improves coordination of electrical, plumbing and structural systems, limiting clashes between trades and ensuring all services are properly integrated into the building design.',
+          'Working with a certified professional provides certainty that your project will progress smoothly and remain aligned with long-term investment goals, protecting the value of your property for many years to come.'
+        ]
+      },
+      {
+        title: 'From Blueprint to Handover: Inside a Solidwall Project',
+        img: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80',
+        cat: 'Company News', author: 'Ngozi Eze', date: 'January 2025',
+        body: [
+          'The journey begins with a client briefing where we identify requirements, budget and site constraints. This stage sets the direction for the entire building project and ensures every decision aligns with your goals.',
+          'Next, our architects and engineers develop drawings and technical plans that are reviewed with the client for clarity, budget alignment and final approval before any work begins on site.',
+          'Once approvals are secured, construction progresses through foundation, structural frame, blockwork and roof installation with daily site oversight and weekly progress reports shared with the client.',
+          'Finishes, fixtures and building services are installed in a coordinated sequence to ensure quality control and minimise delays caused by trade clashes or material shortfalls.',
+          'The project concludes with a comprehensive client handover, final inspections and complete documentation so the building is ready for immediate occupation with full confidence in its quality and integrity.'
+        ]
+      }
+    ];
+
+    // ══ SPA ROUTING ══
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(function(p) { p.style.display = 'none'; });
+      var target = document.getElementById(pageId);
+      if (!target) return;
+      target.style.display = 'block';
+      document.querySelectorAll('.nav-link').forEach(function(l) { l.classList.remove('active'); });
+      var active = document.querySelector('[data-page="' + pageId + '"]');
+      if (active) active.classList.add('active');
+      window.scrollTo(0, 0);
+      window.location.hash = pageId;
+      // Close mobile menu
+      var nm = document.getElementById('navMenu');
+      var hb = document.getElementById('hamburger');
+      var hi = document.getElementById('hamburgerIcon');
+      nm.classList.remove('open');
+      hb.classList.remove('open');
+      if (hi) { hi.className = 'fa-solid fa-bars'; }
+      // Counters on home
+      if (pageId === 'home' && !window._countersStarted) { startCounters(); }
+      // Re-observe new reveals
+      observeReveals();
+    }
+
+    // ══ HAMBURGER ══
+    function toggleMenu() {
+      var nm = document.getElementById('navMenu');
+      var hb = document.getElementById('hamburger');
+      var hi = document.getElementById('hamburgerIcon');
+      var isOpen = nm.classList.toggle('open');
+      hb.classList.toggle('open', isOpen);
+      if (hi) { hi.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'; }
+    }
+
+    // ══ NAVBAR SCROLL ══
+    window.addEventListener('scroll', function() {
+      var hdr = document.getElementById('siteHeader');
+      if (window.scrollY > 50) { hdr.classList.add('scrolled'); }
+      else { hdr.classList.remove('scrolled'); }
+    });
+
+    // ══ COUNTERS ══
+    function startCounters() {
+      window._countersStarted = true;
+      document.querySelectorAll('.counter').forEach(function(el) {
+        var target = parseFloat(el.dataset.target);
+        var suffix = el.dataset.suffix || '';
+        var isDecimal = el.dataset.decimal === '1';
+        var duration = 2000;
+        var startTime = null;
+        function step(ts) {
+          if (!startTime) startTime = ts;
+          var progress = Math.min((ts - startTime) / duration, 1);
+          var val = target * progress;
+          el.textContent = (isDecimal ? val.toFixed(1) : Math.round(val)) + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = (isDecimal ? target.toFixed(1) : target) + suffix;
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // ══ REVEAL OBSERVER ══
+    function observeReveals() {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal:not(.visible)').forEach(function(el) { io.observe(el); });
+    }
+
+    // ══ PROJECT FILTER ══
+    function filterProjects(cat, btn) {
+      document.querySelectorAll('.filter-button').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('#projectGallery .project-card').forEach(function(card) {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    // ══ MODAL ══
+    function openModal(title, loc, cat, desc, img) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalLoc').textContent = loc;
+      document.getElementById('modalCat').textContent = cat;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modalImg').src = img;
+      document.getElementById('projectModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('projectModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function handleModalClick(e) {
+      if (e.target === document.getElementById('projectModal')) closeModal();
+    }
+
+    // ══ BLOG ARTICLES ══
+    function openArticle(idx) {
+      var a = articles[idx];
+      var paragraphs = a.body.map(function(p) { return '<p>' + p + '</p>'; }).join('');
+      document.getElementById('fullArticle').innerHTML =
+        '<img class="article-header-img" src="' + a.img + '" alt="' + a.title + '" />' +
+        '<span class="tag">' + a.cat + '</span>' +
+        '<h2 class="article-title">' + a.title + '</h2>' +
+        '<p class="article-meta">' + a.author + ' &bull; ' + a.date + '</p>' +
+        '<div class="article-body">' + paragraphs + '</div>' +
+        '<div class="article-actions">' +
+          '<button class="btn btn-dark" onclick="closeArticle()"><i class="fa-solid fa-arrow-left"></i> Back to Blog</button>' +
+          '<button class="btn btn-primary" onclick="showPage(\'contact\');closeArticle();">Get in Touch</button>' +
+        '</div>';
+      document.getElementById('fullArticle').style.display = 'block';
+      document.getElementById('blogGrid').style.display = 'none';
+      var sidebar = document.querySelector('.blog-sidebar');
+      if (sidebar) sidebar.style.display = 'none';
+      window.scrollTo(0, 0);
+    }
+    function closeArticle() {
+      document.getElementById('fullArticle').style.display = 'none';
+      document.getElementById('fullArticle').innerHTML = '';
+      document.getElementById('blogGrid').style.display = 'grid';
+      var sidebar = document.querySelector('.blog-sidebar');
+      if (sidebar) sidebar.style.display = 'flex';
+      window.scrollTo(0, 0);
+    }
+
+    // ══ FAQ ══
+    function toggleFaq(btn) {
+      var item = btn.parentElement;
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i) {
+        i.classList.remove('open');
+        i.querySelector('.faq-icon').textContent = '+';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        item.querySelector('.faq-icon').textContent = '\u2212';
+      }
+    }
+
+    // ══ CONTACT FORM ══
+    var cf = document.getElementById('contactForm');
+    if (cf) {
+      cf.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var name    = document.getElementById('fname').value.trim();
+        var email   = document.getElementById('femail').value.trim();
+        var phone   = document.getElementById('fphone').value.replace(/\D/g,'');
+        var service = document.getElementById('fservice').value;
+        var message = document.getElementById('fmessage').value.trim();
+        ['errName','errEmail','errPhone','errService','errMsg'].forEach(function(id){ document.getElementById(id).textContent=''; });
+        var ok = true;
+        if (!name) { document.getElementById('errName').textContent = 'Please enter your full name.'; ok=false; }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('errEmail').textContent = 'Please enter a valid email address.'; ok=false; }
+        if (phone.length !== 11) { document.getElementById('errPhone').textContent = 'Please enter an 11-digit Nigerian phone number.'; ok=false; }
+        if (!service) { document.getElementById('errService').textContent = 'Please select a service.'; ok=false; }
+        if (message.length < 20) { document.getElementById('errMsg').textContent = 'Message must be at least 20 characters.'; ok=false; }
+        if (!ok) return;
+        cf.style.display = 'none';
+        var sm = document.getElementById('successMsg');
+        sm.innerHTML = '<strong style="font-size:1.2rem;">&#10003; Thank you, ' + name + '!</strong><br><br>Your message has been received. We will contact you within 24 hours.';
+        sm.style.display = 'block';
+      });
+    }
+
+    // ══ INIT ══
+    window.addEventListener('load', function() {
+      var hash = window.location.hash.replace('#','');
+      showPage(hash || 'home');
+    });
+    window.addEventListener('hashchange', function() {
+      var hash = window.location.hash.replace('#','');
+      if (hash) showPage(hash);
+    });
+  </script>
+</body>
+</html>
+<!-- ✅ SOLIDWALL CONSTRUCTION LTD - COMPLETE & FIXED -->
